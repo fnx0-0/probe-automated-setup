@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true" minHeight="350.0" minWidth="420.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ikon.probe.controller.ProbeAddOrUpdateFormPageController">
+   <content>
+      <AnchorPane fx:id="rootNode" minWidth="400.0">
+         <children>
+            <VBox layoutX="165.0" layoutY="61.0" spacing="5.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <children>
+                  <VBox>
+                     <children>
+                        <Label text="Probe Name" />
+                        <TextField fx:id="probeName" />
+                     </children>
+                  </VBox>
+                  <VBox>
+                     <children>
+                        <Label text="Probe ID" />
+                        <TextField fx:id="probeId" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="platformUrlContainer" layoutX="18.0" layoutY="18.0">
+                     <children>
+                        <Label text="Platform URL" />
+                        <TextField fx:id="platformUrl" promptText="https://ikon.keross.com" text="https://ikon.keross.com" />
+                     </children>
+                  </VBox>
+                  <Text fill="#0000ee" onMouseClicked="#onToggleOptionalConfig" onTouchPressed="#onToggleOptionalConfig" strokeType="OUTSIDE" strokeWidth="0.0" text="Advanced Configuration (Optional)">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Text>
+                  <VBox fx:id="optionalConfigContainer">
+                     <children>
+                        <VBox>
+                           <children>
+                              <Label text="Platform Rest URL" />
+                              <TextField fx:id="platformRestUrl" />
+                           </children>
+                        </VBox>
+                        <VBox>
+                           <children>
+                              <Label text="Platform Upload URL" />
+                              <TextField fx:id="platformUploadUrl" />
+                           </children>
+                        </VBox>
+                        <VBox>
+                           <children>
+                              <Label text="Platform Download URL" />
+                              <TextField fx:id="platformDownloadUrl" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER" prefHeight="50.0" spacing="8.0">
+                     <children>
+                        <Button fx:id="btnAddProbe" mnemonicParsing="false" onMouseClicked="#onBtnAddProbeClicked" onTouchPressed="#onBtnAddProbeClicked" text="Add" />
+                        <Button fx:id="btnSaveProbe" layoutX="191.0" layoutY="17.0" mnemonicParsing="false" onMouseClicked="#onBtnSaveProbeClicked" onTouchPressed="#onBtnSaveProbeClicked" text="Save" />
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+               </padding>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </content>
+</ScrollPane>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="320.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox layoutX="14.0" layoutY="14.0">
+         <children>
+            <Label layoutX="28.0" layoutY="22.0" prefHeight="17.0" prefWidth="222.0" text="Platform URL" />
+            <TextField layoutX="28.0" layoutY="39.0" prefHeight="25.0" prefWidth="222.0" promptText="https://ikon-dev.keross.com" text="https://ikon-dev.keross.com" />
+         </children>
+      </VBox>
+      <VBox layoutX="14.0" layoutY="76.0">
+         <children>
+            <Label layoutX="28.0" layoutY="22.0" prefHeight="17.0" prefWidth="222.0" text="Probe ID" />
+            <TextField layoutX="28.0" layoutY="39.0" prefHeight="25.0" prefWidth="222.0" />
+         </children>
+      </VBox>
+      <HBox layoutX="206.0" layoutY="258.0" prefHeight="48.0" prefWidth="200.0">
+         <children>
+            <Button mnemonicParsing="false" text="Run Probe" />
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

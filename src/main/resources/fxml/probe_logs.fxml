@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ikon.probe.controller.ProbeLogsController">
+   <children>
+      <VBox prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+               </padding>
+               <children>
+                  <Text fx:id="probeName" strokeType="OUTSIDE" strokeWidth="0.0" text="Probe Logs">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Text>
+                  <HBox alignment="CENTER_RIGHT" spacing="8.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <TextField fx:id="maxLinesInputField" prefWidth="120.0" text="1000" visible="false" />
+                        <CheckBox fx:id="autoScroll" mnemonicParsing="false" selected="true" text="Auto Scroll" visible="false" />
+                        <Button fx:id="btnPauseLogs" mnemonicParsing="false" onMouseClicked="#onBtnPauseLogsClicked" onTouchPressed="#onBtnPauseLogsClicked" text="Pause" />
+                        <Button fx:id="btnContinueLogs" mnemonicParsing="false" onMouseClicked="#onBtnContinueLogsClicked" onTouchPressed="#onBtnContinueLogsClicked" text="Continue" />
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <VBox fx:id="logsVirtualPaneContainer" VBox.vgrow="ALWAYS">
+               <children>
+                  <TextArea fx:id="logsTextArea" editable="false" VBox.vgrow="ALWAYS">
+                     <font>
+                        <Font name="Consolas" size="14.0" />
+                     </font>
+                  </TextArea>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

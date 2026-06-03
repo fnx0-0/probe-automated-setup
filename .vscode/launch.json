@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "com.ikon.probe.App",
+            "projectName": "probe-1.0.0-SNAPSHOT_decompiled_sources_61b0c4f9",
+            "vmArgs": "--module-path \"C:\\Users\\sumalyamukherjee\\Downloads\\openjfx-26.0.1_windows-x64_bin-sdk\\javafx-sdk-26.0.1\\lib\" --add-modules javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "App",
+            "vmArgs": "--module-path \"C:\\Users\\sumalyamukherjee\\Downloads\\openjfx-26.0.1_windows-x64_bin-sdk\\javafx-sdk-26.0.1\\lib\" --add-modules javafx.controls,javafx.fxml",
+            "args": ""
+        }
+    ]
+}

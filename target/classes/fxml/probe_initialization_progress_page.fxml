@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="220.0" prefWidth="480.0" scaleShape="false" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ikon.probe.controller.ProbeInitializationScreenController">
+   <children>
+      <VBox prefHeight="220.0" prefWidth="480.0">
+         <children>
+            <AnchorPane prefHeight="120.0" style="-fx-background-color: #e5e5e5;">
+               <children>
+                  <HBox alignment="CENTER_LEFT" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Initializing Probe">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Text>
+                     </children>
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </AnchorPane>
+            <VBox alignment="CENTER" prefHeight="136.0" prefWidth="480.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label fx:id="extractingFilesText" text="Extracting files..." />
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" />
+                     </padding>
+                  </HBox>
+                  <ProgressBar fx:id="progressBar" prefHeight="24.0" prefWidth="434.0" progress="0.0" />
+               </children>
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+               </padding>
+            </VBox>
+            <HBox alignment="CENTER_RIGHT" prefHeight="67.0" prefWidth="480.0">
+               <children>
+                  <Button disable="true" mnemonicParsing="false" onMouseClicked="#onBtnCancelClicked" onTouchPressed="#onBtnCancelClicked" prefHeight="25.0" prefWidth="80.0" text="Cancel" />
+               </children>
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="8.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</Pane>
