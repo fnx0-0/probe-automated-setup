@@ -7,7 +7,7 @@
             "request": "launch",
             "mainClass": "com.ikon.probe.App",
             "cwd": "${workspaceFolder}",
-            "vmArgs": "--module-path \"${workspaceFolder}\\target\\lib\" --add-modules javafx.controls,javafx.fxml,javafx.media"
+            "vmArgs": "--module-path target/lib --add-modules javafx.controls,javafx.fxml,javafx.media"
         }
     ]
 }

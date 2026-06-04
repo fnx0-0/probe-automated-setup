@@ -53,6 +53,10 @@ public class ProbeUtilCommands implements AutoCloseable {
         this.userSpecificIkonDirectoryPath = System.getProperty("user.home") + File.separator + ".ikon"
                 + File.separator;
         File resourceDirectory = new File(this.probesDirectoryPath);
+
+        System.out.println("probesDirectoryPath = " + this.probesDirectoryPath);
+        System.out.println("resourceDirectory = " + resourceDirectory);
+
         try {
             FileUtils.forceMkdir(resourceDirectory);
             App.logger.info("Probe resource directory created successfully.");
@@ -75,16 +79,6 @@ public class ProbeUtilCommands implements AutoCloseable {
             this.initializeProbeTable();
             App.logger.info("Probe Utils Initialized");
             return;
-        }
-        File nodejsDirectory = new File(this.probesDirectoryPath + File.separator + "nodejs");
-        if (!nodejsDirectory.exists()) {
-            long nodejsPackageSize = this.getConfiguration().getSection("template").getLong("NODE_PACKAGE_SIZE", 0L);
-            String nodejsTemplatePath = this.getConfiguration().getSection("template").getString("NODE_PACKAGE_PATH",
-                    ".." + File.separator + "nodejs.zip");
-            String nodejsDestinationPath = this.probesDirectoryPath;
-            ZipExtractor zipExtractor = new ZipExtractor();
-            zipExtractor.setConfiguration(nodejsTemplatePath, nodejsDestinationPath, nodejsPackageSize);
-            new Thread(zipExtractor).start();
         }
         this.database = Database.getInstance(this.probesDirectoryPath);
         this.initializeProbeTable();
