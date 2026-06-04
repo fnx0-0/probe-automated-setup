@@ -29,12 +29,10 @@ public class ProbeInitializationScreenController implements Initializable {
     public void extractProbeFiles(List<Map<String, Object>> zipFilesList, Probe probe, Operation onSucceeded) {
         ProbeFilesCopyService probeFilesCopyService = new ProbeFilesCopyService(zipFilesList, probe);
 
-        // lambda$extractProbeFiles$0 - onRunning, captures this
         probeFilesCopyService.setOnRunning(event -> {
             this.extractingFilesText.setText("Extracting files...");
         });
 
-        // lambda$extractProbeFiles$1 - onSucceeded, captures this, probe, onSucceeded
         probeFilesCopyService.setOnSucceeded(event -> {
             this.extractingFilesText.setText("Done!");
             if (onSucceeded != null) {
@@ -43,12 +41,10 @@ public class ProbeInitializationScreenController implements Initializable {
             }
         });
 
-        // lambda$extractProbeFiles$2 - onFailed, captures this
         probeFilesCopyService.setOnFailed(event -> {
             this.extractingFilesText.setText("Failed!");
         });
 
-        // lambda$extractProbeFiles$3 - messageProperty listener, captures this
         probeFilesCopyService.messageProperty().addListener((observable, oldValue, newValue) -> {
             this.extractingFilesText.setText(newValue);
         });

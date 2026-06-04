@@ -6,6 +6,9 @@ package com.ikon.probe.util;
 import com.ikon.probe.App;
 import com.ikon.probe.model.Probe;
 import com.ikon.probe.task.ZipExtractor;
+
+import ch.qos.logback.core.net.SyslogOutputStream;
+
 // import com.ikon.probe.util.Database;
 // import com.ikon.probe.util.ProbeRunner;
 import java.io.BufferedReader;
@@ -33,8 +36,8 @@ import org.apache.commons.configuration2.INIConfiguration;
 import org.apache.commons.configuration2.ex.ConfigurationException;
 import org.apache.commons.io.FileUtils;
 
-public class ProbeUtilCommands
-        implements AutoCloseable {
+public class ProbeUtilCommands implements AutoCloseable {
+
     private static ProbeUtilCommands single_instance = null;
     private final INIConfiguration configuration = new INIConfiguration();
     private final String probesDirectoryPath;
@@ -43,6 +46,7 @@ public class ProbeUtilCommands
     private final ArrayList<ProbeRunner> runningProbesList = new ArrayList<ProbeRunner>();
 
     private ProbeUtilCommands() throws FileNotFoundException {
+        System.out.println("Inside ProbeUtilCommands class");
         this.initializeConfiguration();
         this.probesDirectoryPath = System.getProperty("user.home") + File.separator + ".ikon" + File.separator
                 + "probes" + File.separator;

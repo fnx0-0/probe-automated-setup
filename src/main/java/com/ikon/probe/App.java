@@ -32,13 +32,13 @@ public class App
     @Override
     public void start(Stage s) throws IOException {
         try {
+            System.out.println("START METHOD ENTERED");
             stage = s;
             ProbeUtilCommands probeUtilCommands = ProbeUtilCommands.getInstance();
             String resourceDirectory = probeUtilCommands.getResourceDirectory();
             File lockFile = new File(resourceDirectory + File.separator + "probe.lock");
             System.out.println("resourceDirectory = " + resourceDirectory);
             System.out.println("lockFile = " + lockFile.getAbsolutePath());
-            System.out.println("createNewFile = " + lockFile.createNewFile());
             if (lockFile.createNewFile()) {
                 lockFile.deleteOnExit();
                 App.setRoot("all_probes_list_page", "IKON Probe");
@@ -78,7 +78,9 @@ public class App
     }
 
     public static void main(String[] args) {
+        System.out.println("Starting IKON Probe...");
         ProbeUtilCommands probeUtilCommands = ProbeUtilCommands.getInstance();
+        System.out.println("got probeUtilCommands...");
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
             throwable.getStackTrace();
             logger.error("Uncaught exception: ", throwable);
@@ -90,7 +92,6 @@ public class App
             logger.error(App.getStackTrace(e));
         }
     }
-
 
     public static final String getStackTrace(Exception exception) {
         StringWriter sw = new StringWriter();
