@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import com.ikon.probe.util.WindowManager;
 
 public class ProbeInitializationScreenController implements Initializable {
     @FXML
@@ -43,6 +44,7 @@ public class ProbeInitializationScreenController implements Initializable {
 
         probeFilesCopyService.setOnFailed(event -> {
             this.extractingFilesText.setText("Failed!");
+            WindowManager.getInstance().closeAllWindows();
         });
 
         probeFilesCopyService.messageProperty().addListener((observable, oldValue, newValue) -> {

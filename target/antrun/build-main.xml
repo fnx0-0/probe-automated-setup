@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project name="maven-antrun-" default="main">
-  <target name="main">
-    <echo file="D:\custom probe setup\probe-1.0.0-SNAPSHOT_decompiled_sources\target/run.bat">start javaw --module-path lib -m com.ikon.probe/com.ikon.probe.App</echo>
-  </target>
-</project>

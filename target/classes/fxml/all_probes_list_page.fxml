@@ -6,7 +6,8 @@
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="520.0" minWidth="650.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ikon.probe.controller.AllProbesListPageController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="520.0" minWidth="650.0" xmlns="http://javafx.com/javafx/8" 
+xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ikon.probe.controller.AllProbesListPageController">
    <children>
       <VBox prefHeight="480" prefWidth="620" spacing="10.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
          <children>
@@ -17,7 +18,7 @@
                         <Font name="System Bold" size="14.0" />
                      </font>
                   </Text>
-                  <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                  <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" spacing="5.0">
                      <children>
                         <Button fx:id="btnAddProbe" mnemonicParsing="false" onMouseClicked="#onBtnAddProbeClicked" onTouchPressed="#onBtnAddProbeClicked" text="Add Probe" />
                      </children>

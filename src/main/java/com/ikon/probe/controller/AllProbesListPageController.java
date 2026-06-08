@@ -30,6 +30,7 @@ public class AllProbesListPageController
         implements Initializable {
     @FXML
     private Button btnAddProbe;
+
     @FXML
     private VBox probesListVBox;
 

@@ -28,7 +28,7 @@
                   <VBox fx:id="platformUrlContainer" layoutX="18.0" layoutY="18.0">
                      <children>
                         <Label text="Platform URL" />
-                        <TextField fx:id="platformUrl" promptText="https://ikon.keross.com" text="https://ikon.keross.com" />
+                        <TextField fx:id="platformUrl" promptText="http://ikoncloud.keross.com" text="http://ikoncloud.keross.com" />
                      </children>
                   </VBox>
                   <Text fill="#0000ee" onMouseClicked="#onToggleOptionalConfig" onTouchPressed="#onToggleOptionalConfig" strokeType="OUTSIDE" strokeWidth="0.0" text="Advanced Configuration (Optional)">

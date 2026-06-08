@@ -169,6 +169,17 @@
 				<artifactId>javafx-maven-plugin</artifactId>
 				<version>0.0.8</version>
 				<configuration>
+					<mainClass>com.ikon.probe/com.ikon.probe.MainApp</mainClass>
+					<options>
+						<option>-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005</option>
+					</options>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.openjfx</groupId>
+				<artifactId>javafx-maven-plugin</artifactId>
+				<version>0.0.8</version>
+				<configuration>
 					<mainClass>${mainClass}</mainClass>
 				</configuration>
 			</plugin>

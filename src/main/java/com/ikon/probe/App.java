@@ -42,6 +42,7 @@ public class App
             if (lockFile.createNewFile()) {
                 lockFile.deleteOnExit();
                 App.setRoot("all_probes_list_page", "IKON Probe");
+
             } else {
                 logger.info("Another instance of probe launcher is already running.");
                 ArrayList<ButtonType> buttons = new ArrayList<>();

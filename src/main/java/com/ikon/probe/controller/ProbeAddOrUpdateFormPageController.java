@@ -185,11 +185,11 @@ public class ProbeAddOrUpdateFormPageController implements Initializable {
         stage.show();
         WindowManager.getInstance().addWindow(stage);
         App.logger.info(probe.toString());
-
         ProbeUtilCommands probeUtilCommands = ProbeUtilCommands.getInstance();
         String templateDirectoryPath = probeUtilCommands.getConfiguration()
                 .getSection("template").getString("TEMPLATE_PATH", ".." + File.separator + "template");
         File templateDirectory = new File(templateDirectoryPath);
+        System.out.println("this is the template directory : " + templateDirectoryPath);
         List<Map<String, Object>> templateFilesList = new ArrayList<>();
 
         if (templateDirectory.exists() && templateDirectory.isDirectory()) {
@@ -210,7 +210,7 @@ public class ProbeAddOrUpdateFormPageController implements Initializable {
             App.logger.error("Template directory not found.");
         }
 
-        System.out.println("templateFilesList: " + templateFilesList);
+        // System.out.println("templateFilesList: " + templateFilesList);
         ProbeInitializationScreenController controller = loader.getController();
         Operation onSucceeded = (obj) -> {
             probeUtilCommands.addNewProbe(probe);
@@ -221,10 +221,14 @@ public class ProbeAddOrUpdateFormPageController implements Initializable {
             WindowManager.getInstance().closeAllWindows();
             return obj;
         };
+        System.out.println("onSucceeded: " + onSucceeded);
         controller.extractProbeFiles(templateFilesList, probe, onSucceeded);
     }
 
     private boolean validateForm() {
+        System.out.println("value of platform url text field: " + this.platformUrl.getText() + " "
+                + this.platformUrl.getText().trim().equals("") + " "
+                + this.platformRestUrl.getText().trim().startsWith("http://"));
         ArrayList<ButtonType> buttons = new ArrayList<>();
         buttons.add(ButtonType.OK);
 
@@ -268,6 +272,7 @@ public class ProbeAddOrUpdateFormPageController implements Initializable {
         } else {
             if (this.platformUrl.getText().trim().equals("")
                     || !this.platformUrl.getText().trim().startsWith("http://")) {
+                System.out.println("Entered in this");
                 App.logger.warn("Please provide valid platform URL, " + this.platformUrl.getText());
                 ProbeUtilCommands.getInstance().alert("Invalid platform URL!", "Please provide proper platform URL.",
                         Alert.AlertType.ERROR, buttons, null);

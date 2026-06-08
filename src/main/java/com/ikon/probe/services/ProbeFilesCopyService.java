@@ -1,5 +1,7 @@
 package com.ikon.probe.services;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -23,6 +25,7 @@ public class ProbeFilesCopyService extends Service<Void> {
     private String copyfileName;
 
     public ProbeFilesCopyService(List<Map<String, Object>> zipFilesList, Probe probe) {
+        System.out.println("zipFilesList: " + zipFilesList);
         this.zipFilesList = zipFilesList;
         this.probe = probe;
         this.totalSizeInBytes = zipFilesList.stream()
@@ -40,66 +43,74 @@ public class ProbeFilesCopyService extends Service<Void> {
 
         @Override
         protected Void call() throws Exception {
+            byte[] smallBuffer = new byte[1024];
+            byte[] largeBuffer = new byte[524288];
+            byte[] midBuffer = new byte[52428];
+
             for (Map<String, Object> zipFile : zipFilesList) {
-                if (isCancelled()) break;
+                if (isCancelled())
+                    break;
 
                 String userSpecificIkonDirectory = ProbeUtilCommands.getInstance().getUserSpecificIkonDirectory();
                 String sourcePath = zipFile.get("filePath").toString();
-                String destinationPath = userSpecificIkonDirectory;
+                String destinationPath = zipFile.get("fileName").toString().equalsIgnoreCase("probe.zip")
+                        ? probe.getProbePath()
+                        : userSpecificIkonDirectory;
 
-                if (zipFile.get("fileName").toString().equalsIgnoreCase("probe.zip")) {
-                    destinationPath = probe.getProbePath();
-                }
-
-                byte[] buffer = new byte[1024];
-
-                try (ZipInputStream zis = new ZipInputStream(new FileInputStream(sourcePath))) {
-                    ZipEntry zipEntry = zis.getNextEntry();
-                    long totalBytes = 0L;
-                    long totalSize = totalSizeInBytes;
-
-                    while (zipEntry != null) {
-                        if (isCancelled()) break;
-
-                        File newFile = new File(destinationPath, zipEntry.getName());
-
-                        copyfileName = zipEntry.getName();
-                        int lastSep = copyfileName.lastIndexOf("/");
-                        if (lastSep > 0) {
-                            copyfileName = copyfileName.substring(lastSep + 1);
-                        }
-
-                        if (newFile.exists()) {
-                            zis.closeEntry();
-                            zipEntry = zis.getNextEntry();
-                            continue;
-                        }
-
-                        if (zipEntry.isDirectory()) {
-                            newFile.mkdirs();
-                        } else {
-                            new File(newFile.getParent()).mkdirs();
-
-                            try (FileOutputStream fos = new FileOutputStream(newFile)) {
-                                int len;
-                                while ((len = zis.read(buffer)) > 0) {
-                                    fos.write(buffer, 0, len);
-                                    totalBytes += len;
-                                    final long workDone = totalBytes;
-                                    Platform.runLater(() -> updateProgress(workDone, totalSize));
-                                }
-                            }
-                        }
-
-                        final String currentFile = copyfileName;
-                        Platform.runLater(() -> updateMessage(currentFile));
-
-                        zis.closeEntry();
-                        zipEntry = zis.getNextEntry();
-                    }
+                if (totalSizeInBytes > 10737418240L) {
+                    extractZipFile(sourcePath, destinationPath, largeBuffer);
+                } else if (totalSizeInBytes > 104857600) {
+                    extractZipFile(sourcePath, destinationPath, midBuffer);
+                } else {
+                    extractZipFile(sourcePath, destinationPath, smallBuffer);
                 }
             }
             return null;
+        }
+
+        private void extractZipFile(String sourcePath, String destinationPath, byte[] buffer) throws Exception {
+            try (ZipInputStream zis = new ZipInputStream(
+                    new BufferedInputStream(new FileInputStream(sourcePath), buffer.length))) {
+
+                ZipEntry zipEntry = zis.getNextEntry();
+                long totalBytes = 0L;
+                long totalSize = totalSizeInBytes;
+                long lastUIUpdate = 0L;
+                while (zipEntry != null) {
+                    if (isCancelled())
+                        break;
+                    File newFile = new File(destinationPath, zipEntry.getName());
+
+                    if (zipEntry.isDirectory()) {
+                        newFile.mkdirs();
+                    } else {
+                        new File(newFile.getParent()).mkdirs();
+                        try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(newFile),
+                                buffer.length)) {
+                            System.out.println("Extracting file: " + zipEntry.getName());
+
+                            copyfileName = zipEntry.getName().trim();
+                            int lastSep = copyfileName.lastIndexOf("/");
+                            if (lastSep >= 0) {
+                                copyfileName = copyfileName.substring(lastSep + 1);
+                            }
+                            Platform.runLater(() -> updateMessage(copyfileName));
+                            int len;
+                            while ((len = zis.read(buffer)) > 0) {
+                                bos.write(buffer, 0, len);
+                                totalBytes += len;
+
+                                if (System.currentTimeMillis() - lastUIUpdate > 500) {
+                                    final long workDone = totalBytes;
+                                    Platform.runLater(() -> updateProgress(workDone, totalSize));
+                                    lastUIUpdate = System.currentTimeMillis();
+                                }
+                            }
+                        }
+                    }
+                    zipEntry = zis.getNextEntry();
+                }
+            }
         }
     }
 }

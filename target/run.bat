@@ -1,1 +1,0 @@
-start javaw --module-path lib -m com.ikon.probe/com.ikon.probe.App
